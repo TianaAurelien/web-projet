@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: site-tiana
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.0
+    container_name: mysql-tiana
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass123
+      MYSQL_DATABASE: monsite
+    volumes:
+      - mysql_data:/var/lib/mysql
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
